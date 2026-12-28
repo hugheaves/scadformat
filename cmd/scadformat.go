@@ -39,6 +39,7 @@ func main() {
 	}
 
 	var logLevel string
+	collapseNewlines := pflag.Bool("collapse-newlines", false, "Collapse consecutive newlines between statements to one")
 	pflag.StringVar(&logLevel, "log-level", "info", "Logging level (one of debug, info, warn, or error)")
 	pflag.Parse()
 
@@ -57,6 +58,7 @@ func main() {
 	}
 
 	formatter := formatter.NewFormatter(fileName)
+	formatter.SetCollapseNewlines(*collapseNewlines)
 	err = formatter.Format()
 	if err != nil {
 		zap.L().Fatal(err.Error())

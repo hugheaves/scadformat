@@ -2,7 +2,7 @@
 
 SCADFormat is a source code formatter / beautifier for [OpenSCAD](https://openscad.org/).
 
-SCADFormat is, shall we say, "opinionated" in the way that it formats OpenSCAD code. In other words, there are no configuration options that alter the way code is formatted. That's not because I feel strongly that OpenSCAD code should be formatted a certain way - it's just that I haven't had time to implement options.
+SCADFormat uses opinionated formatting defaults. See [Usage](#usage) for optional settings.
 
 ## Installation
 
@@ -48,6 +48,16 @@ SCADFormat can also read from stdin and write to stdout as follows:
 
 ```bash
 scadformat <my-source.scad >my-source-formatted.scad
+```
+
+### Collapse consecutive newlines
+
+By default, SCADFormat preserves blank lines between statements. Use
+`--collapse-newlines` to separate statements by a single newline instead.
+This does not remove blank lines inside block comments.
+
+```bash
+scadformat --collapse-newlines < input.scad > output.scad
 ```
 
 ### Format all .scad recursively

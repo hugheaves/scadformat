@@ -68,6 +68,33 @@ func TestFormat(t *testing.T) {
 }
 
 // Test that formatting is idempotent
+func TestCollapseNewlines(t *testing.T) {
+	const input = "a=1;\n\n\nb=2;\n"
+	for _, tc := range []struct {
+		name     string
+		input    string
+		collapse bool
+		want     string
+	}{
+		{"default", input, false, "a = 1;\n\n\nb = 2;\n"},
+		{"collapse", input, true, "a = 1;\nb = 2;\n"},
+		{"single", "a=1;\nb=2;\n", true, "a = 1;\nb = 2;\n"},
+		{"block comment", "/* first\n\nlast */\n\na=1;\n", true, "/* first\n\nlast */\na = 1;\n"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			formatter := NewFormatter("")
+			formatter.SetCollapseNewlines(tc.collapse)
+			output, err := formatter.formatBytes([]byte(tc.input))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(output) != tc.want {
+				t.Errorf("got %q, want %q", output, tc.want)
+			}
+		})
+	}
+}
+
 func TestReformat(t *testing.T) {
 	runTestOnDir(t, validInputDir, func(t *testing.T) {
 		validInput := readTestData(t, validInputDir)

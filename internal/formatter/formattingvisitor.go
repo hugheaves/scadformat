@@ -503,6 +503,9 @@ func (v *FormattingVisitor) printMultiNewlineComment(text string) {
 	if newLineCount > 0 {
 		v.formatter.endLine()
 	}
+	if v.formatter.settings.collapseNewlines {
+		return
+	}
 	for i := 1; i < newLineCount; i++ {
 		v.formatter.printNewLine()
 	}

@@ -21,9 +21,10 @@ package formatter
 import "math"
 
 type FormatSettings struct {
-	fileName   string
-	maxLineLen int
-	indentSize int
+	fileName         string
+	maxLineLen       int
+	indentSize       int
+	collapseNewlines bool
 }
 
 func DefaultFormatSettings(fileName string) *FormatSettings {

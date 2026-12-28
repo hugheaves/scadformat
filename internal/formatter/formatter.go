@@ -42,6 +42,11 @@ func NewFormatter(fileName string) *Formatter {
 	}
 }
 
+// SetCollapseNewlines controls whether runs of newlines are reduced to one.
+func (f *Formatter) SetCollapseNewlines(collapse bool) {
+	f.settings.collapseNewlines = collapse
+}
+
 func (f *Formatter) Format() error {
 	if f.settings.fileName != "" {
 		return f.formatFile()
